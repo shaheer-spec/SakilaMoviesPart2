@@ -15,8 +15,8 @@ public class DataManager {
         this.dataSource = dataSource;
     }
 
-    public Actor getActorByLastName(String lastNameToSearch){
-        Actor actor = null;
+    public List<Actor> getActorByLastName(String lastNameToSearch){
+        List<Actor> actors = new ArrayList<>();
         String actorQuery = "SELECT actor_id, first_name, last_name \n" +
                 "FROM sakila.actor\n" +
                 "where last_name = ?";
@@ -32,7 +32,7 @@ public class DataManager {
                         String actorFirstName = resultSet.getString("first_name");
                         String actorLastName = resultSet.getString("last_name");
 
-                        actor = new Actor(actorIDToSearch, actorFirstName, actorLastName);
+                        actors.add(new Actor(actorIDToSearch, actorFirstName, actorLastName));
                     }while (resultSet.next());
                 } else {
                     System.out.println("No Actors found");
@@ -42,11 +42,11 @@ public class DataManager {
             System.err.println("An error has occurred!");
             ex.printStackTrace();
         }
-        return actor;
+        return actors;
     }
 
-    public Film getFilmByActorID (String firstNameToSearch, String lastNameToSearch){
-        Film film = null;
+    public List<Film> getFilmByName (String firstNameToSearch, String lastNameToSearch){
+        List<Film> films = new ArrayList<>();
         String filmQuery = """
                 SELECT f.film_id, f.title, f.`description`, f.release_year, f.length
                 FROM actor a
@@ -66,13 +66,15 @@ public class DataManager {
             try (ResultSet resultSet = preparedStatement.executeQuery()){
                 if (resultSet.next()){
 
-                    int filmID = resultSet.getInt("film_id");
-                    String title = resultSet.getString("title");
-                    String description = resultSet.getString("description");
-                    int releaseYear = resultSet.getInt("release_year");
-                    int length = resultSet.getInt("length");
+                    do {
+                        int filmID = resultSet.getInt("film_id");
+                        String title = resultSet.getString("title");
+                        String description = resultSet.getString("description");
+                        int releaseYear = resultSet.getInt("release_year");
+                        int length = resultSet.getInt("length");
 
-                    film = new Film(filmID, title, description, releaseYear, length);
+                        films.add(new Film(filmID, title, description, releaseYear, length));
+                    } while (resultSet.next());
 
                 } else {
                     System.out.println("Film not found!");
@@ -83,6 +85,6 @@ public class DataManager {
             System.err.println("An error has occurred!");
             ex.printStackTrace();
         }
-        return film;
+        return films;
     }
 }

@@ -37,12 +37,12 @@ public class Film {
 
     @Override
     public String toString() {
-        return "Film{" +
-                "filmID=" + filmID +
-                ", title='" + title + '\'' +
-                ", description='" + description + '\'' +
-                ", releaseYear=" + releaseYear +
-                ", length=" + length +
-                '}';
+        return  "Film\n" +
+                "-----\n" +
+                "filmId: " + filmID + "\n" +
+                "title: " + title + "\n" +
+                "description: " + description + "\n" +
+                "releaseYear: " + releaseYear + "\n" +
+                "length: " + length + "\n";
     }
 }

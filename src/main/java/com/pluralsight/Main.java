@@ -1,8 +1,11 @@
 package com.pluralsight;
 
 import com.pluralsight.db.DataManager;
+import com.pluralsight.model.Actor;
+import com.pluralsight.model.Film;
 import org.apache.commons.dbcp2.BasicDataSource;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -23,12 +26,16 @@ public class Main {
         DataManager dataManager = new DataManager(dataSource);
 
         Scanner scanner = new Scanner(System.in);
-        System.out.println("What is the last name of the actor: ");
+        System.out.print("What is the last name of the actor: ");
         String lastNameToSearch = scanner.nextLine();
 
-        System.out.println(dataManager.getActorByLastName(lastNameToSearch));
+        List<Actor> actorList = dataManager.getActorByLastName(lastNameToSearch);
+        actorList.forEach(System.out::println);
 
+        System.out.print("What is the first name of the actor you want the movies for: ");
+        String firstNameToSearch = scanner.nextLine();
 
-
+        List<Film> filmList = dataManager.getFilmByName(firstNameToSearch, lastNameToSearch);
+        filmList.forEach(System.out::println);
     }
 }

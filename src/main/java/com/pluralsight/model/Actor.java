@@ -25,10 +25,10 @@ public class Actor {
 
     @Override
     public String toString() {
-        return "Actor{" +
-                "actorID=" + actorID +
-                ", firstName='" + firstName + '\'' +
-                ", lastName='" + lastName + '\'' +
-                '}';
+        return  "Actor\n" +
+                "------\n" +
+                "actorId: " + actorID + "\n" +
+                "firstName: " + firstName + "\n" +
+                "lastName: " + lastName + "\n";
     }
 }
